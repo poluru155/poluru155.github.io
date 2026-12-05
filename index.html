@@ -7,7 +7,8 @@
 <style>
 :root { --teal:#0F4761; --accent:#1F7A8C; --ink:#1d2326; --grey:#5f6b73; --rule:#dbe5e9; --bg:#f6f9fa; }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; }
+section, footer, header { scroll-margin-top:72px; }
 body { margin:0; font-family:'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
        color:var(--ink); background:#fff; line-height:1.6; font-size:17px; }
 a { color:var(--accent); }
@@ -123,4 +124,15 @@ footer .btns a.primary { background:var(--teal); border-color:var(--teal); color
 <h3 class="title">Open to Senior / Principal Solution Architect roles – US &amp; Canada</h3>
 <div class="btns"><a class="primary" href="mailto:poluruc@gmail.com">poluruc@gmail.com</a><a href="https://www.linkedin.com/in/chandrapoluru">LinkedIn</a>
 <a href="https://github.com/poluruc">github.com/poluruc</a><a href="https://github.com/poluru155">github.com/poluru155</a></div>
-<p>© 2026 Chandra Poluru</p></div></footer></body></html>
+<p>© 2026 Chandra Poluru</p></div></footer>
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  a.addEventListener('click', function (ev) {
+    var t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    ev.preventDefault();
+    window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 64, behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+  });
+});
+</script></body></html>
